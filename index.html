@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViVi — Immersive Italian Travel &amp; Language Journey</title>
+  <meta name="description" content="Learn real-world Italian from A0 to B1 across 13 iconic Italian cities, 266 landmark scenes, and 100% offline native audio. Official app overview, privacy policy, and legal disclaimer." />
+  <style>
+    :root {
+      --paper: #FBF8F1;
+      --cream: #F3EBDA;
+      --ink: #24211B;
+      --soft: #6C6455;
+      --terracotta: #B5563C;
+      --coral: #C84B31;
+      --olive: #53633E;
+      --olive-deep: #354926;
+      --gold: #C9A24A;
+      --gold-light: #EAD08E;
+      --azure: #1E78B4;
+      --border: #E2D7C0;
+      --white: #FFFFFF;
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(36, 33, 27, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--terracotta); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(251, 248, 241, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--terracotta), var(--gold));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-family: Georgia, "New York", serif;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(181, 86, 60, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a { color: var(--soft); }
+    .nav-links a:hover { color: var(--terracotta); text-decoration: none; }
+
+    .nav-cta {
+      background: var(--olive);
+      color: var(--paper) !important;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+    .nav-cta:hover { background: var(--olive-deep); }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, #FFFBF2 0%, #F5EBDA 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--olive), var(--gold), var(--coral));
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201, 162, 74, 0.2);
+      color: var(--olive-deep);
+      border: 1px solid rgba(201, 162, 74, 0.45);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "New York", serif;
+      font-size: clamp(1.95rem, 4.2vw, 2.75rem);
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero p.lead {
+      font-size: 1.06rem;
+      color: var(--soft);
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .stat-num {
+      font-family: Georgia, "New York", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--soft);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 38px;
+      scroll-margin-top: 78px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-family: Georgia, "New York", serif;
+      font-size: 1.55rem;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    /* Feature Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--soft);
+    }
+
+    .cities-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .city-chip {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Pricing Box */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .price-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .price-card.featured {
+      background: #FFFBF2;
+      border: 2px solid var(--gold);
+    }
+
+    .price-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .price-amount {
+      font-family: Georgia, "New York", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin: 4px 0 6px;
+    }
+
+    /* Legal Card */
+    .legal-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .legal-card p,
+    .legal-card li {
+      font-size: 0.94rem;
+      color: var(--soft);
+    }
+
+    .legal-card p + p,
+    .legal-card ul + p {
+      margin-top: 12px;
+    }
+
+    .legal-card h3 {
+      margin-top: 22px;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .legal-card h3:first-child {
+      margin-top: 0;
+    }
+
+    .legal-card ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .legal-card li + li {
+      margin-top: 6px;
+    }
+
+    .notice-box {
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 54px;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--soft);
+    }
+
+    footer .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 28px 20px; }
+      .legal-card { padding: 22px 18px; }
+      .nav-links { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NOTE: Replace support@vivi-italian.app with your live support email address before publishing. -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">V</span>
+        <span>ViVi · Immersive Italian</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#pass">ViVi Pass</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#disclaimer">Legal</a>
+        <a class="nav-cta" href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero / App Description -->
+    <section class="hero" id="about">
+      <div class="pill">Carnet de Voyage · iOS App</div>
+      <h1>Step into Italy. Speak Real Italian from Day One.</h1>
+      <p class="lead">
+        ViVi turns Italian language learning into a sunlit journey across Italy. Instead of sterile drills,
+        you wander through watercolor landmarks, listen to natural native voices, interact in lifelike café
+        and station scenes, and collect stamped travel postcards—from complete beginner (A0) to confident
+        conversation (B1), 100% offline.
+      </p>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num">13 Cities</div>
+          <div class="stat-label">Milan to Sicily &amp; Amalfi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">266 Stops</div>
+          <div class="stat-label">1,320 bite-sized scenes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">A0 → B1</div>
+          <div class="stat-label">Structured step-by-step path</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100% Offline</div>
+          <div class="stat-label">Works on flights &amp; trains</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section>
+      <div class="section-eyebrow">What Makes ViVi Different</div>
+      <h2>An Interactive Watercolor Journey, Not a Textbook</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Real-Life Scene Theater</h3>
+          <p>
+            Every stop opens inside an authentic Italian setting—from ordering an espresso in Brera to
+            catching Vaporetto Line 1 in Venice—complete with ambient soundscapes, clickable subtitles,
+            and interactive roleplay.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Gentle Speaking &amp; Listening</h3>
+          <p>
+            Practice pronunciation at normal or slow speed with on-device speech recognition. Your voice
+            stays strictly on your iPhone—never uploaded to external servers.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Smart Daily Refresh</h3>
+          <p>
+            Reinforce phrases effortlessly with quick flashcards, hands-free audio loops, and spaced
+            memory reminders timed right before you forget.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Travel Journal &amp; Stamp Passport</h3>
+          <p>
+            Earn custom watercolor city stamps as you progress, replay your own spoken Italian
+            memories, and export keepsake postcards from every city you visit.
+          </p>
+        </article>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <h3>Explore 13 Iconic Italian Destinations</h3>
+        <p>Start free with the first 6 stops in Milan, then continue across the Italian peninsula:</p>
+        <div class="cities-strip">
+          <span class="city-chip">Milan</span>
+          <span class="city-chip">Venice</span>
+          <span class="city-chip">Verona</span>
+          <span class="city-chip">Turin</span>
+          <span class="city-chip">Genoa</span>
+          <span class="city-chip">Cinque Terre</span>
+          <span class="city-chip">Pisa</span>
+          <span class="city-chip">Bologna</span>
+          <span class="city-chip">Florence</span>
+          <span class="city-chip">Rome</span>
+          <span class="city-chip">Naples</span>
+          <span class="city-chip">Amalfi Coast (Preview)</span>
+          <span class="city-chip">Sicily (Preview)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ViVi Pass Pricing -->
+    <section id="pass">
+      <div class="section-eyebrow">Transparent Pricing</div>
+      <h2>ViVi Pass — All-Italy Access</h2>
+      <p style="color: var(--soft); font-size: 0.96rem;">
+        Try the first 6 stops in Milan completely free, plus browse all 13 city cards and original city soundtracks.
+        Unlock the entire Italian journey for the price of an espresso a month:
+      </p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Monthly Pass</h3>
+          <div class="price-amount">€0.99 <span style="font-size: 0.85rem; color: var(--soft); font-family: inherit;">/ month</span></div>
+          <p style="font-size: 0.88rem; color: var(--soft);">Flexible monthly access to all 13 cities &amp; 266 stops. Cancel anytime.</p>
+        </div>
+        <div class="price-card featured">
+          <span class="price-badge">Best Value · 7-Day Free Trial</span>
+          <h3>Annual Pass</h3>
+          <div class="price-amount">€9.99 <span style="font-size: 0.85rem; color: var(--soft); font-family: inherit;">/ year</span></div>
+          <p style="font-size: 0.88rem; color: var(--soft);">Includes a 7-day free trial. Save 2 months compared to monthly billing.</p>
+        </div>
+        <div class="price-card">
+          <h3>Lifetime Passport</h3>
+          <div class="price-amount">€19.99 <span style="font-size: 0.85rem; color: var(--soft); font-family: inherit;">one-time</span></div>
+          <p style="font-size: 0.88rem; color: var(--soft);">Pay once for permanent access to all current and future Italian stops.</p>
+        </div>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--soft); margin-top: 10px;">
+        * Prices shown in EUR are base reference tiers. Exact local prices are automatically converted and displayed in your local currency by the Apple App Store prior to confirmation.
+      </p>
+    </section>
+
+    <!-- Privacy Policy -->
+    <section id="privacy">
+      <div class="section-eyebrow">Privacy First</div>
+      <h2>Privacy Policy</h2>
+      <div class="legal-card">
+        <p><strong>Effective Date:</strong> December 13, 2026</p>
+        <p>
+          ViVi is built with a strict privacy-by-design architecture. You do not need to create an account,
+          and we do not sell your personal information, run third-party ad networks, or track you across
+          other apps or websites.
+        </p>
+
+        <h3>1. Data Stored Locally on Your Device</h3>
+        <p>
+          Your learning progress, review schedules, starred phrases, travel stamps, and optional voice
+          recordings are stored locally on your device. Deleting the app removes this local data.
+        </p>
+
+        <h3>2. Microphone &amp; Speech Recognition</h3>
+        <p>
+          When you opt into speaking drills or roleplay dialogues, ViVi requests Microphone and Speech
+          Recognition permissions solely to evaluate your Italian pronunciation. Audio recordings remain
+          exclusively on your device and are never uploaded to our servers. Where supported by iOS, speech
+          recognition runs directly on-device.
+        </p>
+
+        <h3>3. Photo Library Access</h3>
+        <p>
+          ViVi requests write-only Photo Library permission only when you choose to save a generated
+          watercolor travel postcard to your Photos. ViVi cannot read or browse your existing photos.
+        </p>
+
+        <h3>4. Purchases &amp; Billing</h3>
+        <p>
+          All subscriptions and one-time purchases are processed securely by Apple via StoreKit. ViVi
+          does not collect or store your payment card details or Apple ID credentials.
+        </p>
+
+        <h3>5. Children's Privacy &amp; Contact</h3>
+        <p>
+          Because ViVi collects no personal data, no personal information from children or adults is
+          transmitted to us. For privacy inquiries, email
+          <a href="mailto:support@vivi-italian.app">support@vivi-italian.app</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Terms & Legal Disclaimer -->
+    <section id="disclaimer">
+      <div class="section-eyebrow" id="terms">Terms &amp; Compliance</div>
+      <h2>Terms of Use &amp; Legal Disclaimer</h2>
+      <div class="legal-card">
+        <h3>1. License &amp; Standard Apple EULA</h3>
+        <p>
+          Your use of ViVi is governed by these terms together with Apple's Standard Licensed Application
+          End User License Agreement (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a>).
+        </p>
+
+        <h3>2. Auto-Renewable Subscriptions &amp; Refunds</h3>
+        <ul>
+          <li>Payment is charged to your Apple ID account upon confirmation of purchase (or at the end of any applicable free trial period).</li>
+          <li>Subscriptions automatically renew unless canceled at least 24 hours before the end of the current billing period.</li>
+          <li>You can manage or cancel your subscription at any time in <strong>iOS Settings &rarr; Apple Account &rarr; Subscriptions</strong>.</li>
+          <li>Any unused portion of a free trial is forfeited upon purchasing a subscription where applicable. Refund requests are handled directly by Apple via <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>.</li>
+        </ul>
+
+        <h3>3. Independent Curriculum &amp; Non-Affiliation Disclaimer</h3>
+        <p>
+          ViVi is an independently created language-learning experience. All stories, dialogues,
+          characters, original city music, and watercolor illustrations in ViVi are original works
+          produced for educational purposes. References to CEFR proficiency levels (A0–B1) are provided
+          solely as general self-study benchmarks. ViVi is not affiliated with, endorsed by, or officially
+          connected to any third-party textbook publisher, examination board, tourism authority, or
+          municipal institution.
+        </p>
+
+        <h3>4. Educational &amp; Travel Information Disclaimer</h3>
+        <p>
+          ViVi is provided on an "as is" and "as available" basis for self-paced language learning and
+          cultural enrichment. While we strive for linguistic and cultural accuracy, we make no warranty
+          of specific exam outcomes or fluency timelines. Fictionalized prices, train platforms, opening
+          hours, or venue details depicted in learning scenes are illustrative only—always verify current
+          schedules, tickets, and local regulations when traveling in Italy.
+        </p>
+
+        <h3>5. Intellectual Property</h3>
+        <p>
+          All application code, courseware structure, original audio recordings, soundtrack compositions,
+          and visual artwork included in ViVi are protected by applicable copyright and intellectual
+          property laws. You may share exported personal travel postcards for non-commercial personal use,
+          but you may not redistribute, scrape, resell, or reverse-engineer the app's content assets.
+        </p>
+
+        <h3>6. Limitation of Liability</h3>
+        <p>
+          To the maximum extent permitted by applicable law, the developer of ViVi shall not be liable
+          for any indirect, incidental, special, consequential, or punitive damages arising out of your
+          use of or inability to use the application.
+        </p>
+
+        <div class="notice-box">
+          Need help with subscriptions, audio, or technical issues? Visit our
+          <a href="support.html"><strong>Technical Support &amp; FAQ page</strong></a> or email
+          <a href="mailto:support@vivi-italian.app">support@vivi-italian.app</a>.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 ViVi Italian. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#disclaimer">Legal Disclaimer</a>
+        <a href="support.html">Support</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
