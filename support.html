@@ -29,13 +29,26 @@
     body {
       background: var(--paper);
       color: var(--ink);
-      font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.66;
+      font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "PingFang SC", "Hiragino Sans GB", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.68;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: var(--terracotta); text-decoration: none; }
     a:hover { text-decoration: underline; }
+
+    /* Bilingual visibility engine */
+    [data-lang="zh"] { display: none; }
+    html[data-active-lang="zh"] [data-lang="en"] { display: none; }
+    html[data-active-lang="zh"] [data-lang="zh"] { display: initial; }
+    html[data-active-lang="zh"] div[data-lang="zh"],
+    html[data-active-lang="zh"] p[data-lang="zh"],
+    html[data-active-lang="zh"] ul[data-lang="zh"],
+    html[data-active-lang="zh"] ol[data-lang="zh"],
+    html[data-active-lang="zh"] h1[data-lang="zh"],
+    html[data-active-lang="zh"] h2[data-lang="zh"],
+    html[data-active-lang="zh"] h3[data-lang="zh"] { display: block; }
+    html[data-active-lang="zh"] li[data-lang="zh"] { display: list-item; }
 
     /* Top Bar */
     .topbar {
@@ -44,18 +57,18 @@
       z-index: 50;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(251, 248, 241, 0.88);
+      background: rgba(251, 248, 241, 0.9);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
       max-width: 900px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 13px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -81,23 +94,57 @@
       font-weight: 700;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font-size: 0.92rem;
+      gap: 16px;
+      font-size: 0.91rem;
       font-weight: 600;
     }
     .nav-links a { color: var(--soft); }
     .nav-links a:hover { color: var(--terracotta); text-decoration: none; }
 
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--soft);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+
     .container {
       max-width: 900px;
       margin: 0 auto;
-      padding: 36px 20px 64px;
+      padding: 34px 20px 64px;
     }
 
-    /* Header Card */
     .hero {
       background: linear-gradient(145deg, #FFFBF2 0%, #F5EBDA 100%);
       border: 1px solid var(--border);
@@ -126,24 +173,20 @@
     }
 
     h1 {
-      font-family: Georgia, "New York", serif;
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
-      line-height: 1.2;
+      font-family: Georgia, "New York", "PingFang SC", serif;
+      font-size: clamp(1.78rem, 4vw, 2.35rem);
+      line-height: 1.22;
       margin-bottom: 12px;
     }
 
     .lead {
       font-size: 1.02rem;
       color: var(--soft);
-      max-width: 640px;
+      max-width: 650px;
       margin-bottom: 22px;
     }
 
-    .action-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .action-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .btn-primary {
       display: inline-flex;
@@ -155,8 +198,6 @@
       font-size: 0.94rem;
       padding: 12px 20px;
       border-radius: 999px;
-      border: none;
-      cursor: pointer;
     }
     .btn-primary:hover { background: var(--olive-deep); text-decoration: none; }
 
@@ -174,11 +215,10 @@
     }
     .btn-secondary:hover { border-color: var(--gold); text-decoration: none; }
 
-    /* Quick Help Grid */
     section { margin-top: 34px; }
 
     h2 {
-      font-family: Georgia, "New York", serif;
+      font-family: Georgia, "New York", "PingFang SC", serif;
       font-size: 1.48rem;
       margin-bottom: 14px;
     }
@@ -197,23 +237,11 @@
       box-shadow: var(--shadow);
     }
 
-    .card h3 {
-      font-size: 1.02rem;
-      margin-bottom: 6px;
-      color: var(--ink);
-    }
-
-    .card p {
-      font-size: 0.92rem;
-      color: var(--soft);
-    }
+    .card h3 { font-size: 1.02rem; margin-bottom: 6px; color: var(--ink); }
+    .card p { font-size: 0.92rem; color: var(--soft); }
 
     /* FAQ Accordion */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
 
     details.faq-item {
       background: var(--white);
@@ -241,7 +269,6 @@
     }
 
     details.faq-item summary::-webkit-details-marker { display: none; }
-
     details.faq-item summary::after {
       content: "+";
       font-size: 1.25rem;
@@ -249,10 +276,7 @@
       color: var(--terracotta);
       flex-shrink: 0;
     }
-
-    details.faq-item[open] summary::after {
-      content: "−";
-    }
+    details.faq-item[open] summary::after { content: "−"; }
 
     .faq-body {
       margin-top: 12px;
@@ -261,16 +285,9 @@
       font-size: 0.93rem;
       color: var(--soft);
     }
-
-    .faq-body ol,
-    .faq-body ul {
-      padding-left: 20px;
-      margin-top: 6px;
-    }
-
+    .faq-body ol, .faq-body ul { padding-left: 20px; margin-top: 6px; }
     .faq-body li + li { margin-top: 4px; }
 
-    /* Contact / Bug Report Helper */
     .contact-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -285,21 +302,13 @@
       margin-top: 14px;
       font-size: 0.92rem;
     }
-
     .meta-table td {
       padding: 10px 0;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
-
     .meta-table tr:last-child td { border-bottom: none; }
-
-    .meta-key {
-      width: 170px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
+    .meta-key { width: 170px; font-weight: 700; color: var(--ink); }
     .meta-val { color: var(--soft); }
 
     .tip-box {
@@ -324,154 +333,210 @@
       font-size: 0.86rem;
       color: var(--soft);
     }
-
-    footer .footer-links {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+    footer .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
 
     @media (max-width: 600px) {
       .hero { padding: 26px 20px; }
-      .meta-key { width: 120px; }
+      .meta-key { width: 118px; }
     }
   </style>
 </head>
 <body>
+  <!-- NOTE: Replace support@vivi-italian.app with your live support email address before publishing. -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="index.html">
+      <a class="brand home-nav" href="index.html">
         <span class="brand-mark">V</span>
-        <span>ViVi Support</span>
+        <span data-lang="en">ViVi Support</span>
+        <span data-lang="zh">ViVi 技术支持</span>
       </a>
-      <nav class="nav-links" aria-label="Support Navigation">
-        <a href="index.html">App Overview</a>
-        <a href="index.html#privacy">Privacy</a>
-        <a href="index.html#disclaimer">Legal</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Support Navigation">
+          <a class="home-nav" href="index.html"><span data-lang="en">Overview</span><span data-lang="zh">应用介绍</span></a>
+          <a class="privacy-nav" href="index.html#privacy"><span data-lang="en">Privacy</span><span data-lang="zh">隐私政策</span></a>
+          <a class="legal-nav" href="index.html#disclaimer"><span data-lang="en">Legal</span><span data-lang="zh">法务声明</span></a>
+          <a href="#contact"><span data-lang="en">Contact</span><span data-lang="zh">联系我们</span></a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <!-- Hero -->
     <section class="hero">
-      <div class="eyebrow">Technical Support Center</div>
-      <h1>How can we help with your Italian journey?</h1>
-      <p class="lead">
+      <div class="eyebrow"><span data-lang="en">Technical Support Center</span><span data-lang="zh">官方技术支持中心</span></div>
+      <h1 data-lang="en">How can we help with your Italian journey?</h1>
+      <h1 data-lang="zh">意大利语旅程中遇到问题？我们随时帮你解决。</h1>
+      <p class="lead" data-lang="en">
         Find quick answers on ViVi Pass subscriptions, offline playback, microphone &amp; pronunciation
         setup, and troubleshooting—or reach our support team directly.
       </p>
+      <p class="lead" data-lang="zh">
+        快速查阅 ViVi Pass 订阅恢复、离线学习、麦克风与端侧跟读设置等常见排查指南，或一键发送邮件联系开发者团队。
+      </p>
       <div class="action-row">
-        <a class="btn-primary" href="mailto:georgechen0327@gmail.com?subject=ViVi%20iOS%20Support%20Request&body=App%20Version%3A%204.1%0AiOS%20Version%3A%20%0AiPhone%20Model%3A%20%0A%0ADescribe%20your%20issue%3A%20">
-          Email Technical Support
+        <a class="btn-primary" id="email-cta" href="mailto:support@vivi-italian.app?subject=ViVi%20iOS%20Support%20Request&body=App%20Version%3A%204.1%0AiOS%20Version%3A%20%0AiPhone%20Model%3A%20%0A%0ADescribe%20your%20issue%3A%20">
+          <span data-lang="en">Email Technical Support</span>
+          <span data-lang="zh">发邮件联系技术支持</span>
         </a>
-        <a class="btn-secondary" href="#faq">Browse FAQ</a>
+        <a class="btn-secondary" href="#faq">
+          <span data-lang="en">Browse FAQ</span>
+          <span data-lang="zh">查看常见问题</span>
+        </a>
       </div>
     </section>
 
     <!-- Quick Topics -->
     <section>
-      <div class="eyebrow">Quick Guides</div>
-      <h2>Common Help Topics</h2>
+      <div class="eyebrow"><span data-lang="en">Quick Guides</span><span data-lang="zh">高频指引</span></div>
+      <h2><span data-lang="en">Common Help Topics</span><span data-lang="zh">常见协助入口</span></h2>
       <div class="quick-grid">
         <article class="card">
-          <h3>Billing &amp; Restore Purchases</h3>
-          <p>
-            Switched iPhones or reinstalled ViVi? Open <strong>Profile &rarr; Restore Purchases</strong>
-            to instantly reactivate your ViVi Pass on the same Apple ID.
-          </p>
+          <h3><span data-lang="en">Billing &amp; Restore Purchases</span><span data-lang="zh">账单与恢复购买</span></h3>
+          <p data-lang="en">Switched iPhones or reinstalled ViVi? Open <strong>Profile &rarr; Restore Purchases</strong> to instantly reactivate your ViVi Pass on the same Apple ID.</p>
+          <p data-lang="zh">更换手机或重装应用？打开 <strong>我的 &rarr; 恢复历史购买</strong>，即可在同一 Apple 账户下立即恢复全部 ViVi Pass 权益。</p>
         </article>
         <article class="card">
-          <h3>Voice &amp; Microphone Setup</h3>
-          <p>
-            If speaking drills do not respond, enable both <strong>Microphone</strong> and
-            <strong>Speech Recognition</strong> for ViVi under iOS Settings.
-          </p>
+          <h3><span data-lang="en">Voice &amp; Microphone Setup</span><span data-lang="zh">跟读与麦克风权限</span></h3>
+          <p data-lang="en">If speaking drills do not respond, enable both <strong>Microphone</strong> and <strong>Speech Recognition</strong> for ViVi under iOS Settings.</p>
+          <p data-lang="zh">若跟读无反应，请在 iPhone 系统设置中同时为 ViVi 开启<strong>麦克风</strong>与<strong>语音识别</strong>权限。</p>
         </article>
         <article class="card">
-          <h3>100% Offline Learning</h3>
-          <p>
-            All 266 stops, watercolor artwork, and Italian audio clips are bundled inside the app, so
-            you can learn smoothly in Airplane Mode.
-          </p>
+          <h3><span data-lang="en">100% Offline Learning</span><span data-lang="zh">100% 全量离线畅学</span></h3>
+          <p data-lang="en">All 312 stops, watercolor artwork, and Italian audio clips are bundled inside the app, so you can learn smoothly in Airplane Mode.</p>
+          <p data-lang="zh">全部 13 座名城 312 处实景、水彩画作与真人感意语语音均已内置在应用内，飞行模式下亦可流畅学习。</p>
         </article>
       </div>
     </section>
 
     <!-- FAQ -->
     <section id="faq">
-      <div class="eyebrow">Troubleshooting &amp; FAQ</div>
-      <h2>Frequently Asked Questions</h2>
+      <div class="eyebrow"><span data-lang="en">Troubleshooting &amp; FAQ</span><span data-lang="zh">常见问题排查</span></div>
+      <h2><span data-lang="en">Frequently Asked Questions</span><span data-lang="zh">常见问题解答</span></h2>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>How do I restore my ViVi Pass on a new device?</summary>
+          <summary>
+            <span data-lang="en">How do I restore my ViVi Pass on a new device?</span>
+            <span data-lang="zh">更换新 iPhone 或重装后，如何恢复已购买的 ViVi Pass？</span>
+          </summary>
           <div class="faq-body">
-            <p>Make sure your iPhone is signed in with the same Apple Account used for the original purchase, then:</p>
-            <ol>
-              <li>Open <strong>ViVi</strong> and go to the <strong>Profile</strong> tab.</li>
-              <li>Tap <strong>Testing &amp; Advanced &rarr; Restore Purchases</strong> (or tap <strong>Restore Purchases</strong> at the bottom of the ViVi Pass screen).</li>
-              <li>Wait a few seconds for Apple StoreKit to verify your subscription or Lifetime Passport.</li>
-            </ol>
+            <div data-lang="en">
+              <p>Make sure your iPhone is signed in with the same Apple Account used for the original purchase, then:</p>
+              <ol>
+                <li>Open <strong>ViVi</strong> and go to the <strong>Profile</strong> tab.</li>
+                <li>Tap <strong>Testing &amp; Advanced &rarr; Restore Purchases</strong> (or tap <strong>Restore Purchases</strong> at the bottom of the ViVi Pass screen).</li>
+                <li>Wait a few seconds for Apple StoreKit to verify your subscription or Lifetime Passport.</li>
+              </ol>
+            </div>
+            <div data-lang="zh">
+              <p>请确认当前 iPhone 登录了购买时使用的同一 Apple 账户，然后按以下步骤操作：</p>
+              <ol>
+                <li>打开 <strong>ViVi</strong>，进入底部「<strong>我的</strong>」标签页。</li>
+                <li>展开「<strong>体验与高级选项</strong>」点击「<strong>恢复历史购买</strong>」（或直接点击 ViVi Pass 页面底部的「恢复购买」）。</li>
+                <li>等待数秒完成 Apple StoreKit 校验后，全部 13 城权益将立即恢复。</li>
+              </ol>
+            </div>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>How do I manage, cancel, or request a refund for a subscription?</summary>
+          <summary>
+            <span data-lang="en">How do I manage, cancel, or request a refund for a subscription?</span>
+            <span data-lang="zh">如何管理订阅、取消自动续费或申请退款？</span>
+          </summary>
           <div class="faq-body">
-            <p>All billing is managed directly by Apple:</p>
-            <ul>
-              <li><strong>Cancel or switch plan:</strong> Open iOS <strong>Settings &rarr; Apple Account &rarr; Subscriptions &rarr; ViVi</strong>, or tap <strong>Manage Subscription</strong> inside ViVi's Profile tab.</li>
-              <li><strong>Free trial reminder:</strong> Cancel at least 24 hours before the 7-day trial ends to avoid being charged.</li>
-              <li><strong>Refunds:</strong> Visit <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a> and sign in with your Apple Account.</li>
-            </ul>
+            <div data-lang="en">
+              <p>All billing is managed directly by Apple:</p>
+              <ul>
+                <li><strong>Cancel or switch plan:</strong> Open iOS <strong>Settings &rarr; Apple Account &rarr; Subscriptions &rarr; ViVi</strong>, or tap <strong>Manage Subscription</strong> inside ViVi's Profile tab.</li>
+                <li><strong>Free trial reminder:</strong> Cancel at least 24 hours before the 7-day trial ends to avoid being charged.</li>
+                <li><strong>Refunds:</strong> Visit <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a> and sign in with your Apple Account.</li>
+              </ul>
+            </div>
+            <div data-lang="zh">
+              <p>全部订阅扣款与退款均由 Apple 官方直接处理：</p>
+              <ul>
+                <li><strong>取消或更改方案：</strong>前往 <strong>iPhone 设置 &rarr; Apple 账户 &rarr; 订阅 &rarr; ViVi</strong>，或在 ViVi「我的」页面直接点击「管理订阅」。</li>
+                <li><strong>试用期提醒：</strong>如不打算续费，请在 7 天免费试用结束前至少 24 小时取消订阅。</li>
+                <li><strong>退款申请：</strong>请登录 Apple 官方通道 <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a> 提交退款请求。</li>
+              </ul>
+            </div>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>Why isn't the speaking / pronunciation exercise recognizing my voice?</summary>
+          <summary>
+            <span data-lang="en">Why isn't the speaking / pronunciation exercise recognizing my voice?</span>
+            <span data-lang="zh">为什么跟读或配音练习无法识别我的声音？</span>
+          </summary>
           <div class="faq-body">
-            <p>Please check the following quick steps:</p>
-            <ol>
-              <li>Go to <strong>iOS Settings &rarr; Privacy &amp; Security &rarr; Microphone</strong> and enable <strong>ViVi</strong>.</li>
-              <li>Go to <strong>iOS Settings &rarr; Privacy &amp; Security &rarr; Speech Recognition</strong> and enable <strong>ViVi</strong>.</li>
-              <li>If you are in Airplane Mode on first use, briefly connect to Wi-Fi once so iOS can cache its built-in Italian (<code>it-IT</code>) on-device speech model.</li>
-              <li>You can also tap the skip option on any speaking prompt if you are in a quiet public space.</li>
-            </ol>
+            <div data-lang="en">
+              <p>Please check the following quick steps:</p>
+              <ol>
+                <li>Go to <strong>iOS Settings &rarr; Privacy &amp; Security &rarr; Microphone</strong> and enable <strong>ViVi</strong>.</li>
+                <li>Go to <strong>iOS Settings &rarr; Privacy &amp; Security &rarr; Speech Recognition</strong> and enable <strong>ViVi</strong>.</li>
+                <li>If you are in Airplane Mode on first use, briefly connect to Wi-Fi once so iOS can cache its built-in Italian (<code>it-IT</code>) on-device speech model.</li>
+                <li>You can also tap the skip option on any speaking prompt if you are in a quiet public space.</li>
+              </ol>
+            </div>
+            <div data-lang="zh">
+              <p>请依次检查以下 4 项：</p>
+              <ol>
+                <li>打开 <strong>iPhone 设置 &rarr; 隐私与安全性 &rarr; 麦克风</strong>，确认已开启 <strong>ViVi</strong>。</li>
+                <li>打开 <strong>iPhone 设置 &rarr; 隐私与安全性 &rarr; 语音识别</strong>，确认已开启 <strong>ViVi</strong>。</li>
+                <li>如果首次使用正处于离线/飞行模式，建议短时连接一次 Wi-Fi，让 iOS 系统自动缓存内置意大利语（<code>it-IT</code>）端侧识别模型。</li>
+                <li>若身处地铁或图书馆等不便开口的环境，也可随时点击跟读卡下方的跳过按钮继续学习。</li>
+              </ol>
+            </div>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>I cannot hear Italian audio or city background music.</summary>
+          <summary>
+            <span data-lang="en">I cannot hear Italian audio or city background music.</span>
+            <span data-lang="zh">听不到意大利语发音或城市主题音乐怎么办？</span>
+          </summary>
           <div class="faq-body">
-            <ul>
-              <li>Check that your iPhone physical Silent / Ring switch is not muting playback or raise your media volume.</li>
-              <li>Open ViVi's <strong>Profile</strong> tab and confirm <strong>Soundscape &amp; City Music</strong> is turned on.</li>
-              <li>If Bluetooth headphones are connected nearby, confirm audio output is routed to your preferred speaker or earbuds.</li>
-            </ul>
+            <div data-lang="en">
+              <ul>
+                <li>Check that your iPhone physical Silent / Ring switch is not muting playback or raise your media volume.</li>
+                <li>Open ViVi's <strong>Profile</strong> tab and confirm <strong>Soundscape &amp; City Music</strong> is turned on.</li>
+                <li>If Bluetooth headphones are connected nearby, confirm audio output is routed to your preferred speaker or earbuds.</li>
+              </ul>
+            </div>
+            <div data-lang="zh">
+              <ul>
+                <li>请检查 iPhone 侧面静音拨片并适当调高媒体音量。</li>
+                <li>打开 ViVi「<strong>我的</strong>」页面，确认「<strong>环境声景与城市音乐</strong>」开关已开启。</li>
+                <li>检查是否意外连接了附近的蓝牙耳机或音箱设备。</li>
+              </ul>
+            </div>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>How do I switch the interface language between English and Simplified Chinese?</summary>
+          <summary>
+            <span data-lang="en">How do I switch the interface language between English and Simplified Chinese?</span>
+            <span data-lang="zh">如何在简体中文与英文界面之间自由切换？</span>
+          </summary>
           <div class="faq-body">
-            <p>
-              ViVi automatically matches your iPhone's system language (Simplified Chinese for Chinese
-              system locales, English for all other locales). You can manually switch anytime in
-              <strong>Profile &rarr; Interface Language</strong>. Italian learning dialogues always stay in authentic Italian.
-            </p>
+            <p data-lang="en">ViVi automatically matches your iPhone's system language (Simplified Chinese for Chinese system locales, English for all other locales). You can manually switch anytime in <strong>Profile &rarr; Interface Language</strong>. Italian learning dialogues always stay in authentic Italian.</p>
+            <p data-lang="zh">ViVi 默认自动跟随系统语言（中文系统显示简体中文，其余地区自动显示英文）。你也可以随时在「<strong>我的 &rarr; 界面语言</strong>」中手动切换；意语学习原文始终保持地道意大利语。</p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>Where is my learning progress saved? Does ViVi upload my recordings?</summary>
+          <summary>
+            <span data-lang="en">Where is my learning progress saved? Does ViVi upload my recordings?</span>
+            <span data-lang="zh">我的学习进度和开口录音保存在哪里？会上传吗？</span>
+          </summary>
           <div class="faq-body">
-            <p>
-              All learning progress, stamped postcards, and spoken voice memories are stored strictly
-              on your device. ViVi never uploads your microphone recordings to any server. Please note
-              that deleting the app will remove locally saved progress unless backed up through your
-              device's iCloud or Finder backup.
-            </p>
+            <p data-lang="en">All learning progress, stamped postcards, and spoken voice memories are stored strictly on your device. ViVi never uploads your microphone recordings to any server. Please note that deleting the app will remove locally saved progress unless backed up through your device's iCloud or Finder backup.</p>
+            <p data-lang="zh">全部学习进度、旅行印章与开口留声均严格保存在你的 iPhone 本地，ViVi 绝不上传你的任何录音。卸载应用会清除本地存档，建议在更换设备前通过 iCloud 整机备份保留数据。</p>
           </div>
         </details>
       </div>
@@ -479,48 +544,93 @@
 
     <!-- Contact -->
     <section id="contact">
-      <div class="eyebrow">Direct Assistance</div>
-      <h2>Contact Support</h2>
+      <div class="eyebrow"><span data-lang="en">Direct Assistance</span><span data-lang="zh">联系开发者</span></div>
+      <h2><span data-lang="en">Contact Support</span><span data-lang="zh">联系技术支持</span></h2>
       <div class="contact-card">
-        <p style="font-size: 0.94rem; color: var(--soft);">
-          Still stuck, spotted a typo in a scene, or have a suggestion for future Italian cities?
-          Send us an email and we will get back to you promptly.
-        </p>
+        <p style="font-size: 0.94rem; color: var(--soft);" data-lang="en">Still stuck, spotted a typo in a scene, or have a suggestion for future updates? Send us an email and we will get back to you promptly.</p>
+        <p style="font-size: 0.94rem; color: var(--soft);" data-lang="zh">如果以上指南未能解决你的问题，或在学习中发现了拼写瑕疵、有新功能建议，欢迎直接发送邮件给我们。</p>
 
         <table class="meta-table">
           <tr>
-            <td class="meta-key">Support Email</td>
-            <td class="meta-val"><a href="mailto:georgechen0327@gmail.com">georgechen0327@gmail.com</a></td>
+            <td class="meta-key"><span data-lang="en">Support Email</span><span data-lang="zh">支持邮箱</span></td>
+            <td class="meta-val"><a href="mailto:support@vivi-italian.app">support@vivi-italian.app</a></td>
           </tr>
           <tr>
-            <td class="meta-key">Response Time</td>
-            <td class="meta-val">Usually within 24–48 business hours</td>
+            <td class="meta-key"><span data-lang="en">Response Time</span><span data-lang="zh">回复时效</span></td>
+            <td class="meta-val"><span data-lang="en">Usually within 24–48 business hours</span><span data-lang="zh">通常在 24–48 个工作小时内回复</span></td>
           </tr>
           <tr>
-            <td class="meta-key">Supported Platforms</td>
-            <td class="meta-val">iPhone running iOS 18.0 or later</td>
+            <td class="meta-key"><span data-lang="en">Supported Platforms</span><span data-lang="zh">支持系统</span></td>
+            <td class="meta-val"><span data-lang="en">iPhone running iOS 18.0 or later</span><span data-lang="zh">iPhone · iOS 18.0 及以上版本</span></td>
           </tr>
           <tr>
-            <td class="meta-key">App Languages</td>
-            <td class="meta-val">English &amp; Simplified Chinese UI (Italian course content)</td>
+            <td class="meta-key"><span data-lang="en">App Languages</span><span data-lang="zh">界面语言</span></td>
+            <td class="meta-val"><span data-lang="en">English &amp; Simplified Chinese UI (Italian course content)</span><span data-lang="zh">简体中文 / 英文双语界面（地道意大利语课程）</span></td>
           </tr>
         </table>
 
         <div class="tip-box">
-          <strong>Helpful tip:</strong> When reporting a bug, please include your <strong>iPhone model</strong>,
-          <strong>iOS version</strong>, <strong>city &amp; stop name</strong>, and a screenshot if possible so we can resolve it quickly.
+          <span data-lang="en"><strong>Helpful tip:</strong> When reporting a bug, please include your <strong>iPhone model</strong>, <strong>iOS version</strong>, <strong>city &amp; stop name</strong>, and a screenshot if possible so we can resolve it quickly.</span>
+          <span data-lang="zh"><strong>反馈小贴士：</strong>提交问题时若能附上你的 <strong>iPhone 机型</strong>、<strong>iOS 系统版本</strong>、<strong>所在城市与站点名称</strong>及截图，将帮助我们最快定位并修复。</span>
         </div>
       </div>
     </section>
 
     <footer>
-      <div>&copy; 2026 ViVi Italian. All rights reserved.</div>
+      <div>&copy; 2026 ViVi Italian. <span data-lang="en">All rights reserved.</span><span data-lang="zh">保留所有权利。</span></div>
       <div class="footer-links">
-        <a href="index.html">App Overview</a>
-        <a href="index.html#privacy">Privacy Policy</a>
-        <a href="index.html#disclaimer">Legal Disclaimer</a>
+        <a class="home-nav" href="index.html"><span data-lang="en">App Overview</span><span data-lang="zh">应用介绍</span></a>
+        <a class="privacy-nav" href="index.html#privacy"><span data-lang="en">Privacy Policy</span><span data-lang="zh">隐私政策</span></a>
+        <a class="legal-nav" href="index.html#disclaimer"><span data-lang="en">Legal Disclaimer</span><span data-lang="zh">法务声明</span></a>
       </div>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "vivi_web_lang";
+
+      function resolveInitialLang() {
+        const params = new URLSearchParams(window.location.search);
+        const queryLang = (params.get("lang") || "").toLowerCase();
+        if (queryLang.startsWith("zh")) return "zh";
+        if (queryLang.startsWith("en")) return "en";
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === "zh" || saved === "en") return saved;
+        } catch (_) {}
+
+        const nav = (navigator.language || "en").toLowerCase();
+        return nav.startsWith("zh") ? "zh" : "en";
+      }
+
+      window.setLang = function (lang) {
+        const normalized = lang === "zh" ? "zh" : "en";
+        document.documentElement.setAttribute("data-active-lang", normalized);
+        document.documentElement.setAttribute("lang", normalized === "zh" ? "zh-CN" : "en");
+        document.title = normalized === "zh"
+          ? "技术支持 — ViVi 意大利语沉浸之旅"
+          : "Support — ViVi Immersive Italian";
+
+        document.getElementById("btn-en").classList.toggle("active", normalized === "en");
+        document.getElementById("btn-zh").classList.toggle("active", normalized === "zh");
+
+        document.querySelectorAll(".home-nav").forEach(function (el) {
+          el.setAttribute("href", "index.html?lang=" + normalized);
+        });
+        document.querySelectorAll(".privacy-nav").forEach(function (el) {
+          el.setAttribute("href", "index.html?lang=" + normalized + "#privacy");
+        });
+        document.querySelectorAll(".legal-nav").forEach(function (el) {
+          el.setAttribute("href", "index.html?lang=" + normalized + "#disclaimer");
+        });
+
+        try { localStorage.setItem(STORAGE_KEY, normalized); } catch (_) {}
+      };
+
+      setLang(resolveInitialLang());
+    })();
+  </script>
 </body>
 </html>
